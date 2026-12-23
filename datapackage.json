@@ -1,7 +1,7 @@
 {
   "name": "germany-temperature-by-state",
   "title": "Germany Average Temperature by Year and State",
-  "description": "Germany's warmest year since 1881 was 2024, at 10.9°C, and nine of its ten warmest years have come since 2014. Average temperature, rainfall, sunshine, hot days and frost days for Germany and its states, year by year.",
+  "description": "Germany's warmest year since 1881 was 2024, at 10.9°C, and nine of the ten warmest up to 2025 came in 2014 or later. Average temperature, rainfall, sunshine, hot days and frost days for Germany and its states, year by year.",
   "keywords": [
     "Germany average temperature by year",
     "Germany climate data",
@@ -204,7 +204,7 @@
   "views": [
     {
       "name": "warmest-years",
-      "title": "Nine of Germany's ten warmest years since 1881 have come since 2014",
+      "title": "Nine of Germany's ten warmest years from 1881 to 2025 came in 2014 or later",
       "description": "Average temperature in Germany each year. The warmest was 2024, at 10.9°C.",
       "resources": [
         "climate"
@@ -488,8 +488,8 @@
     },
     {
       "name": "hot-and-ice-days",
-      "title": "Germany now gets 12 hot days a year and 11 ice days; in the 1960s it was 4 and 32",
-      "description": "Days a year that reach 30°C and days that stay below freezing, averaged over the whole country and over ten years at a time.",
+      "title": "Germany now gets 12 hot days a year and 11 ice days; from 1961 to 1990 it averaged 4 and 26",
+      "description": "Days a year that reach 30°C and days that stay below freezing, averaged over the whole country and over ten years at a time. \"Now\" is the latest ten years, 2016 to 2025.",
       "resources": [
         "climate"
       ],
@@ -585,10 +585,6 @@
             "as": "num"
           },
           {
-            "calculate": "'1960s: ' + datum.num",
-            "as": "sixties"
-          },
-          {
             "calculate": "datum.kind == 'Hot days' ? 'Hot days (reach 30°C)' : 'Ice days (below 0°C all day)'",
             "as": "name"
           }
@@ -666,7 +662,7 @@
           {
             "transform": [
               {
-                "filter": "datum.yr == datum.end || datum.yr == 1969"
+                "filter": "datum.yr == datum.end"
               }
             ],
             "mark": {
@@ -716,51 +712,6 @@
             "encoding": {
               "text": {
                 "field": "num"
-              },
-              "color": {
-                "value": "#5b6470"
-              }
-            }
-          },
-          {
-            "transform": [
-              {
-                "filter": "datum.yr == 1969 && datum.kind == 'Hot days'"
-              }
-            ],
-            "mark": {
-              "type": "text",
-              "fontSize": 12,
-              "fontWeight": "bold",
-              "align": "center",
-              "dy": -13
-            },
-            "encoding": {
-              "text": {
-                "field": "sixties"
-              },
-              "color": {
-                "value": "#111827"
-              }
-            }
-          },
-          {
-            "transform": [
-              {
-                "filter": "datum.yr == 1969 && datum.kind == 'Ice days'"
-              }
-            ],
-            "mark": {
-              "type": "text",
-              "fontSize": 12,
-              "fontWeight": "bold",
-              "align": "right",
-              "dx": -8,
-              "dy": -6
-            },
-            "encoding": {
-              "text": {
-                "field": "sixties"
               },
               "color": {
                 "value": "#5b6470"
