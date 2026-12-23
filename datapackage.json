@@ -1,0 +1,819 @@
+{
+  "name": "germany-temperature-by-state",
+  "title": "Germany Average Temperature by Year and State",
+  "description": "Germany's warmest year since 1881 was 2024, at 10.9°C, and nine of its ten warmest years have come since 2014. Average temperature, rainfall, sunshine, hot days and frost days for Germany and its states, year by year.",
+  "keywords": [
+    "Germany average temperature by year",
+    "Germany climate data",
+    "Germany temperature by state",
+    "hot days Germany",
+    "frost days Germany",
+    "Germany rainfall by year",
+    "sunshine hours Germany",
+    "warmest year in Germany",
+    "Jahresmitteltemperatur Deutschland",
+    "Bundesländer Klima"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0. Credit: Deutscher Wetterdienst (DWD)",
+      "path": "https://opendata.dwd.de/climate_environment/CDC/Terms_of_use.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Deutscher Wetterdienst (DWD), Climate Data Center: annual regional averages of mean air temperature",
+      "path": "https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/annual/air_temperature_mean/regional_averages_tm_year.txt"
+    },
+    {
+      "title": "Deutscher Wetterdienst (DWD), Climate Data Center: annual regional averages of rainfall",
+      "path": "https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/annual/precipitation/regional_averages_rr_year.txt"
+    },
+    {
+      "title": "Deutscher Wetterdienst (DWD), Climate Data Center: annual regional averages of sunshine hours",
+      "path": "https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/annual/sunshine_duration/regional_averages_sd_year.txt"
+    },
+    {
+      "title": "Deutscher Wetterdienst (DWD), Climate Data Center: annual regional averages of hot days",
+      "path": "https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/annual/hot_days/regional_averages_txbs_year.txt"
+    },
+    {
+      "title": "Deutscher Wetterdienst (DWD), Climate Data Center: annual regional averages of summer days",
+      "path": "https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/annual/summer_days/regional_averages_txas_year.txt"
+    },
+    {
+      "title": "Deutscher Wetterdienst (DWD), Climate Data Center: annual regional averages of frost days",
+      "path": "https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/annual/frost_days/regional_averages_tnas_year.txt"
+    },
+    {
+      "title": "Deutscher Wetterdienst (DWD), Climate Data Center: annual regional averages of ice days",
+      "path": "https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/annual/ice_days/regional_averages_txcs_year.txt"
+    }
+  ],
+  "status": "monitored",
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "maxLagDays": 430,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "climate": {
+          "minRows": 2465,
+          "key": [
+            "region",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "regions": {
+          "minRows": 17,
+          "key": "region",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "climate",
+      "path": "data/climate.csv",
+      "title": "Temperature, rainfall, sunshine, hot days and frost days by year, for Germany and its states",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "region",
+            "type": "string",
+            "description": "Germany, a federal state, or a group of states. See the regions table for what each covers."
+          },
+          {
+            "name": "region_type",
+            "type": "string",
+            "description": "country (Germany), state (one federal state) or combined (a group of states that DWD averages together, overlapping the single states).",
+            "constraints": {
+              "enum": [
+                "country",
+                "state",
+                "combined"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year. Only complete years are included."
+          },
+          {
+            "name": "mean_temperature_c",
+            "type": "number",
+            "description": "Average air temperature over the year, 2 metres above ground, averaged over the region's area, in °C. From 1881."
+          },
+          {
+            "name": "temperature_vs_1961_1990_c",
+            "type": "number",
+            "description": "How much warmer (or cooler, if negative) the year was than the same region's 1961-1990 average, in °C. Calculated by DataHub."
+          },
+          {
+            "name": "rainfall_mm",
+            "type": "number",
+            "description": "Total rain and melted snow over the year, averaged over the region's area, in millimetres. From 1881."
+          },
+          {
+            "name": "sunshine_hours",
+            "type": "number",
+            "description": "Total hours of sunshine over the year, averaged over the region's area. From 1951."
+          },
+          {
+            "name": "hot_days",
+            "type": "number",
+            "description": "Days when the temperature reached 30°C or more, averaged over the region's area. From 1951."
+          },
+          {
+            "name": "summer_days",
+            "type": "number",
+            "description": "Days when the temperature reached 25°C or more, averaged over the region's area; includes hot days. From 1951."
+          },
+          {
+            "name": "frost_days",
+            "type": "number",
+            "description": "Days when the temperature fell below 0°C at some point, averaged over the region's area. From 1951."
+          },
+          {
+            "name": "ice_days",
+            "type": "number",
+            "description": "Days when the temperature stayed below 0°C all day, averaged over the region's area; also counted as frost days. From 1951."
+          }
+        ]
+      }
+    },
+    {
+      "name": "regions",
+      "path": "data/regions.csv",
+      "title": "What each region covers: the country, 13 single states and three groups of states",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "region"
+        ],
+        "fields": [
+          {
+            "name": "region",
+            "type": "string",
+            "description": "Region name in English, as used in the climate table."
+          },
+          {
+            "name": "region_type",
+            "type": "string",
+            "description": "country (Germany), state (one federal state) or combined (a group of states that DWD averages together, overlapping the single states).",
+            "constraints": {
+              "enum": [
+                "country",
+                "state",
+                "combined"
+              ]
+            }
+          },
+          {
+            "name": "states_covered",
+            "type": "string",
+            "description": "Federal states the average covers, separated by semicolons."
+          },
+          {
+            "name": "iso_codes",
+            "type": "string",
+            "description": "ISO 3166-2 codes of the states covered, separated by semicolons (DE for the whole country)."
+          },
+          {
+            "name": "dwd_name",
+            "type": "string",
+            "description": "Column name in the Deutscher Wetterdienst files."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "warmest-years",
+      "title": "Nine of Germany's ten warmest years since 1881 have come since 2014",
+      "description": "Average temperature in Germany each year. The warmest was 2024, at 10.9°C.",
+      "resources": [
+        "climate"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "padding": {
+          "left": 5,
+          "right": 20,
+          "top": 5,
+          "bottom": 5
+        },
+        "transform": [
+          {
+            "filter": "datum.region == 'Germany'"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.mean_temperature_c)",
+            "as": "t"
+          },
+          {
+            "window": [
+              {
+                "op": "rank",
+                "as": "place"
+              }
+            ],
+            "sort": [
+              {
+                "field": "t",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.yr >= 1961 && datum.yr <= 1990 ? datum.t : null",
+            "as": "ref"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "mean",
+                "field": "ref",
+                "as": "avg"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.yr + ': ' + format(datum.t, '.1f') + '°C'",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "axis": {
+              "title": "Year",
+              "format": "d",
+              "tickCount": 8,
+              "grid": false
+            },
+            "scale": {
+              "domainMin": 1881,
+              "nice": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "color": "#8b929d",
+              "strokeDash": [
+                5,
+                4
+              ],
+              "strokeWidth": 1.5
+            },
+            "encoding": {
+              "y": {
+                "field": "avg",
+                "type": "quantitative",
+                "scale": {
+                  "zero": false,
+                  "nice": true
+                },
+                "axis": {
+                  "title": "Average temperature, °C",
+                  "tickCount": 5,
+                  "format": "d"
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1885"
+              },
+              {
+                "calculate": "'Dashed line: 1961–1990 average, ' + format(datum.avg, '.1f') + '°C'",
+                "as": "note"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "color": "#5b6470",
+              "fontSize": 12
+            },
+            "encoding": {
+              "y": {
+                "datum": 10.35,
+                "scale": {
+                  "zero": false,
+                  "nice": true
+                },
+                "axis": {
+                  "title": "Average temperature, °C",
+                  "tickCount": 5,
+                  "format": "d"
+                }
+              },
+              "text": {
+                "field": "note"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 1.6
+            },
+            "encoding": {
+              "y": {
+                "field": "t",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Average temperature, °C",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": false,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "t",
+                  "title": "Average temperature, °C",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.place <= 10"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "opacity": 1,
+              "size": 55,
+              "color": "#dc2626"
+            },
+            "encoding": {
+              "y": {
+                "field": "t",
+                "type": "quantitative",
+                "scale": {
+                  "zero": false,
+                  "nice": true
+                },
+                "axis": {
+                  "title": "Average temperature, °C",
+                  "tickCount": 5,
+                  "format": "d"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "t",
+                  "title": "Average temperature, °C",
+                  "format": ".1f"
+                },
+                {
+                  "field": "place",
+                  "title": "Warmest years, place"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.place == 1"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -8,
+              "dy": -4,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "t",
+                "type": "quantitative",
+                "scale": {
+                  "zero": false,
+                  "nice": true
+                },
+                "axis": {
+                  "title": "Average temperature, °C",
+                  "tickCount": 5,
+                  "format": "d"
+                }
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1975"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "fontSize": 12,
+              "color": "#dc2626"
+            },
+            "encoding": {
+              "y": {
+                "datum": 10.35,
+                "scale": {
+                  "zero": false,
+                  "nice": true
+                },
+                "axis": {
+                  "title": "Average temperature, °C",
+                  "tickCount": 5,
+                  "format": "d"
+                }
+              },
+              "text": {
+                "value": "Red dots: the ten warmest years"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "hot-and-ice-days",
+      "title": "Germany now gets 12 hot days a year and 11 ice days; in the 1960s it was 4 and 32",
+      "description": "Days a year that reach 30°C and days that stay below freezing, averaged over the whole country and over ten years at a time.",
+      "resources": [
+        "climate"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "padding": {
+          "left": 5,
+          "right": 28,
+          "top": 5,
+          "bottom": 5
+        },
+        "transform": [
+          {
+            "filter": "datum.region == 'Germany'"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr >= 1951"
+          },
+          {
+            "calculate": "toNumber(datum.hot_days)",
+            "as": "Hot days"
+          },
+          {
+            "calculate": "toNumber(datum.ice_days)",
+            "as": "Ice days"
+          },
+          {
+            "fold": [
+              "Hot days",
+              "Ice days"
+            ],
+            "as": [
+              "kind",
+              "days"
+            ]
+          },
+          {
+            "filter": "isValid(datum.days) && datum.days > 0"
+          },
+          {
+            "window": [
+              {
+                "op": "mean",
+                "field": "days",
+                "as": "avg"
+              },
+              {
+                "op": "count",
+                "as": "n"
+              }
+            ],
+            "frame": [
+              -9,
+              0
+            ],
+            "groupby": [
+              "kind"
+            ],
+            "sort": [
+              {
+                "field": "yr",
+                "order": "ascending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.n == 10"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "end"
+              }
+            ],
+            "groupby": [
+              "kind"
+            ]
+          },
+          {
+            "calculate": "(datum.yr - 9) + '–' + datum.yr",
+            "as": "span"
+          },
+          {
+            "calculate": "format(datum.avg, '.0f')",
+            "as": "num"
+          },
+          {
+            "calculate": "'1960s: ' + datum.num",
+            "as": "sixties"
+          },
+          {
+            "calculate": "datum.kind == 'Hot days' ? 'Hot days (reach 30°C)' : 'Ice days (below 0°C all day)'",
+            "as": "name"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "axis": {
+              "title": "Ten years ending in",
+              "format": "d",
+              "tickCount": 8,
+              "grid": false
+            },
+            "scale": {
+              "domainMin": 1960,
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "avg",
+            "type": "quantitative",
+            "axis": {
+              "title": "Days a year, ten-year average"
+            },
+            "scale": {
+              "domain": [
+                0,
+                36
+              ],
+              "nice": false
+            }
+          },
+          "color": {
+            "field": "kind",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Hot days",
+                "Ice days"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d"
+              ]
+            },
+            "legend": null
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.2
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "kind",
+                  "title": "Kind of day"
+                },
+                {
+                  "field": "span",
+                  "title": "Ten years"
+                },
+                {
+                  "field": "avg",
+                  "title": "Days a year",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.end || datum.yr == 1969"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "opacity": 1,
+              "size": 45
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.end && datum.kind == 'Hot days'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "align": "left",
+              "dx": 7,
+              "dy": -3
+            },
+            "encoding": {
+              "text": {
+                "field": "num"
+              },
+              "color": {
+                "value": "#111827"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.end && datum.kind == 'Ice days'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "align": "left",
+              "dx": 7,
+              "dy": 5
+            },
+            "encoding": {
+              "text": {
+                "field": "num"
+              },
+              "color": {
+                "value": "#5b6470"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1969 && datum.kind == 'Hot days'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "align": "center",
+              "dy": -13
+            },
+            "encoding": {
+              "text": {
+                "field": "sixties"
+              },
+              "color": {
+                "value": "#111827"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1969 && datum.kind == 'Ice days'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "align": "right",
+              "dx": -8,
+              "dy": -6
+            },
+            "encoding": {
+              "text": {
+                "field": "sixties"
+              },
+              "color": {
+                "value": "#5b6470"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1990 && datum.kind == 'Hot days'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "align": "center",
+              "dy": 24
+            },
+            "encoding": {
+              "text": {
+                "field": "name"
+              },
+              "color": {
+                "value": "#111827"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1990 && datum.kind == 'Ice days'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "align": "left",
+              "dx": 6,
+              "dy": -14
+            },
+            "encoding": {
+              "text": {
+                "field": "name"
+              },
+              "color": {
+                "value": "#5b6470"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

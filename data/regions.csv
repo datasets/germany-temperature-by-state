@@ -1,0 +1,18 @@
+region,region_type,states_covered,iso_codes,dwd_name
+Germany,country,All 16 states,DE,Deutschland
+Baden-Württemberg,state,Baden-Württemberg,DE-BW,Baden-Wuerttemberg
+Bavaria,state,Bavaria,DE-BY,Bayern
+Brandenburg,state,Brandenburg,DE-BB,Brandenburg
+Hesse,state,Hesse,DE-HE,Hessen
+Lower Saxony,state,Lower Saxony,DE-NI,Niedersachsen
+Mecklenburg-Vorpommern,state,Mecklenburg-Vorpommern,DE-MV,Mecklenburg-Vorpommern
+North Rhine-Westphalia,state,North Rhine-Westphalia,DE-NW,Nordrhein-Westfalen
+Rhineland-Palatinate,state,Rhineland-Palatinate,DE-RP,Rheinland-Pfalz
+Saarland,state,Saarland,DE-SL,Saarland
+Saxony,state,Saxony,DE-SN,Sachsen
+Saxony-Anhalt,state,Saxony-Anhalt,DE-ST,Sachsen-Anhalt
+Schleswig-Holstein,state,Schleswig-Holstein,DE-SH,Schleswig-Holstein
+Thuringia,state,Thuringia,DE-TH,Thueringen
+Brandenburg and Berlin,combined,Brandenburg; Berlin,DE-BB; DE-BE,Brandenburg/Berlin
+"Lower Saxony, Hamburg and Bremen",combined,Lower Saxony; Hamburg; Bremen,DE-NI; DE-HH; DE-HB,Niedersachsen/Hamburg/Bremen
+Thuringia and Saxony-Anhalt,combined,Thuringia; Saxony-Anhalt,DE-TH; DE-ST,Thueringen/Sachsen-Anhalt
